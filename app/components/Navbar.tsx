@@ -1,99 +1,34 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { List, X } from "phosphor-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 
 const links = [
-  { name: "Home", id: "home" },
-  { name: "Sobre", id: "about" },
-  { name: "Habilidades", id: "skills" },
-  { name: "Projetos", id: "project" },
-  { name: "Contato", id: "contact" },
+  ["home", "Início"], ["about", "Sobre"], ["skills", "Habilidades"],
+  ["project", "Projetos"], ["contact", "Contato"],
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const handleClick = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth" });
-    }
-    setOpen(false);
-  };
 
   return (
-    <>
-      <nav
-        className={`fixed w-full z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-[#050816]/90 backdrop-blur-md border-b border-white/10"
-            : "bg-transparent"
-        }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          <span className="text-xl font-semibold bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Dyego.dev
-          </span>
-
-          <div className="hidden md:flex gap-10 text-sm">
-            {links.map((link) => (
-              <button
-                key={link.id}
-                onClick={() => handleClick(link.id)}
-                className="relative text-gray-300 hover:text-white transition group cursor-pointer"
-              >
-                {link.name}
-
-                <span className="absolute -bottom-2 left-0 w-0 h-[2px] bg-gradient-to-r from-cyan-400 to-purple-500 transition-all duration-300 group-hover:w-full" />
-              </button>
-            ))}
-          </div>
-
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden text-white"
-          >
-            {open ? <X size={28} /> : <List size={28} />}
-          </button>
-        </div>
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#070816]">
+      <nav aria-label="Principal" onKeyDown={(event) => {
+        if (event.key === "Escape" && open) {
+          setOpen(false);
+          event.currentTarget.querySelector("button")?.focus();
+        }
+      }} className="relative mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+        <a href="#home" onClick={() => setOpen(false)} className="text-xl font-semibold">Dyego<span className="text-cyan-300">.dev</span></a>
+        <button type="button" aria-label={open ? "Fechar menu" : "Abrir menu"} aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)} className="grid size-11 place-items-center md:hidden">
+          {open ? <X /> : <Menu />}
+        </button>
+        <ul id="nav-links" className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-white/10 bg-[#070816] px-6 py-3 md:static md:flex md:flex-row md:gap-6 md:border-0 md:p-0`}>
+          {links.map(([id, label]) => (
+            <li key={id}><a onClick={() => setOpen(false)} href={`#${id}`} className="block py-3 text-sm text-slate-300 hover:text-cyan-300">{label}</a></li>
+          ))}
+        </ul>
       </nav>
-
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 bg-[#050816] z-40 flex flex-col items-center justify-center gap-10 text-xl"
-          >
-            {links.map((link) => (
-              <motion.button
-                key={link.id}
-                onClick={() => handleClick(link.id)}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4 }}
-                className="text-gray-300 hover:text-white transition"
-              >
-                {link.name}
-              </motion.button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </>
+    </header>
   );
 }

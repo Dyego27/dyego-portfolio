@@ -1,109 +1,20 @@
-"use client";
-
-import { motion } from "framer-motion";
-import Link from "next/link";
-
 export default function Hero() {
   return (
-    <section
-      className="relative min-h-screen flex items-center bg-[#070816] px-6 md:px-20 py-20 md:py-0 overflow-hidden"
-      id="home"
-    >
-      <div className="max-w-6xl mx-auto w-full flex flex-col md:flex-row items-center justify-between gap-16">
-        <div className="max-w-xl">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-xs tracking-[0.3em] text-cyan-400 uppercase"
-          >
-            Computer Science Student
-          </motion.span>
-
-          <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="mt-4 text-5xl md:text-7xl font-bold leading-tight"
-          >
-            <span className="bg-gradient-to-r from-purple-500 to-cyan-400 bg-clip-text text-transparent">
-              Dyego Luis
-            </span>
-            <br />
-            <span className="text-white">Mendonça</span>
-          </motion.h1>
-
-          <motion.p
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.4 }}
-            className="mt-6 text-gray-400 text-lg leading-relaxed"
-          >
-            Desenvolvedor front-end apaixonado por criar experiências web
-            bonitas, funcionais e amigáveis ​​ao usuário com tecnologias
-            modernas.
-          </motion.p>
-
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="mt-8 flex gap-4"
-          >
-            <button
-              onClick={() =>
-                document
-                  .getElementById("project")
-                  ?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="px-6 py-3 rounded-full bg-gradient-to-r from-purple-500 to-cyan-400 text-white font-medium hover:scale-105 transition duration-300 cursor-pointer"
-            >
-              Ver Projetos
-            </button>
-
-            <Link
-              href="#contact"
-              className="px-6 py-3 rounded-full border border-gray-600 text-white hover:bg-white hover:text-black transition duration-300"
-            >
-              Fale comigo
-            </Link>
-          </motion.div>
+    <section id="home" className="bg-[radial-gradient(ellipse_at_top_right,#272047,transparent_65%)] px-6">
+      <div className="mx-auto grid max-w-7xl items-center gap-10 py-20 md:min-h-[75svh] md:grid-cols-[3fr_2fr] md:py-24">
+        <div>
+          <p className="text-xs font-semibold tracking-[0.2em] text-cyan-300 uppercase">Desenvolvedor front-end</p>
+          <h1 className="mt-5 text-5xl font-bold tracking-tight sm:text-7xl">Dyego Luis<br /><span className="text-cyan-300">Mendonça</span></h1>
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-slate-300">Estudo Ciência da Computação e desenvolvo interfaces para a web com React, Next.js e TypeScript.</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#project" className="rounded-full bg-cyan-300 px-6 py-3 font-semibold text-slate-950 hover:bg-cyan-200">Ver projetos</a>
+            <a href="#contact" className="rounded-full border border-white/30 px-6 py-3 hover:bg-white/10">Fale comigo</a>
+          </div>
         </div>
-
-        <div className="relative w-[280px] h-[280px] md:w-[450px] md:h-[450px] flex items-center justify-center mt-16 md:mt-0">
-          <motion.div
-            animate={{ rotate: [5, 6, -6, -4] }}
-            transition={{
-              duration: 25,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute w-72 h-72 rounded-3xl bg-gradient-to-br from-purple-600/30 to-purple-800/20 backdrop-blur-xl border border-purple-500/20"
-          />
-
-          <motion.div
-            animate={{ rotate: [9, -8, 8, -4] }}
-            transition={{
-              duration: 20,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute w-64 h-64 rounded-3xl bg-gradient-to-br from-cyan-500/30 to-purple-600/20 backdrop-blur-xl border border-cyan-400/20"
-          />
-
-          <motion.div
-            animate={{ rotate: [0, 10, -10, 0] }}
-            transition={{
-              duration: 18,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute w-56 h-56 rounded-3xl bg-gradient-to-br from-purple-500/40 to-cyan-500/30 backdrop-blur-xl border border-white/10"
-          />
+        <div aria-hidden="true" className="hidden aspect-square w-full max-w-72 rotate-3 place-items-center justify-self-center rounded-[3rem] border border-violet-400/30 bg-gradient-to-br from-violet-500/25 to-cyan-400/10 md:grid">
+          <span className="-rotate-3 font-mono text-7xl tracking-tighter text-cyan-200">&lt;DL /&gt;</span>
         </div>
       </div>
-
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-purple-700/20 blur-[140px] rounded-full" />
     </section>
   );
 }
