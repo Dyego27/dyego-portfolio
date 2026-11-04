@@ -34,6 +34,7 @@ export default function Skills() {
   return (
     <section id="skills" className="w-full bg-[#050816] py-16 md:py-24 px-6">
       <div className="max-w-7xl mx-auto text-center">
+        <p className="eyebrow mb-4">02 / FERRAMENTAS</p>
         <h2 className="text-3xl md:text-4xl font-bold text-white tracking-wide">
           Habilidades técnicas
         </h2>
@@ -47,7 +48,7 @@ export default function Skills() {
             const Icon = skill.icon;
 
             return (
-              <div key={skill.name} className="rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6 flex flex-col items-center">
+              <div key={skill.name} className="skill-tile rounded-2xl border border-white/10 bg-white/5 p-4 sm:p-6 flex flex-col items-center">
                 <Icon size={36} color={skill.color} aria-hidden="true" />
 
                 <span className="mt-6 text-white font-medium">

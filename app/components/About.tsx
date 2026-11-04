@@ -8,14 +8,14 @@ export default function About() {
           <div>
             <div className="flex items-center gap-4 mb-6">
               <span className="text-sm tracking-widest text-cyan-400 uppercase">
-                Sobre mim
+                01 / Sobre mim
               </span>
 
               <div className="h-[2px] w-16 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-full" />
             </div>
 
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-white">
-              Interfaces para a web
+              Criando experiências digitais com tecnologias modernas.
             </h2>
           </div>
 

@@ -19,7 +19,7 @@ export default function Projects() {
       <div className="max-w-7xl mx-auto">
         <div className="mb-16">
           <p className="text-sm font-medium tracking-[0.2em] uppercase bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            Trabalho em destaque
+            03 / Trabalho em destaque
           </p>
 
           <h2 className="text-4xl md:text-6xl font-bold mt-4">Projetos</h2>
@@ -45,7 +45,7 @@ export default function Projects() {
                   className="object-cover group-hover:scale-110 transition duration-700 ease-out"
                 />
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f1f] via-[#0b0f1f]/60 to-transparent"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0b0f1f] via-transparent to-transparent"></div>
               </div>
 
               <div className="relative p-5 sm:p-8">
@@ -57,7 +57,7 @@ export default function Projects() {
 
                 <div className="flex flex-wrap gap-3 mb-8">
                   {project.tech.map((tech) => (
-                    <span key={tech} className="text-sm text-cyan-400">
+                    <span key={tech} className="rounded-full border border-cyan-300/20 bg-cyan-300/5 px-3 py-1 font-mono text-xs text-cyan-200">
                       {tech}
                     </span>
                   ))}
